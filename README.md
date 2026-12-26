@@ -44,3 +44,22 @@ If you would prefer to hide this step and run the plugin sync from the command l
 ```sh
 nvim --headless "+Lazy! sync" +qa
 ```
+
+### TypeScript standalone files
+
+`typescript-tools` needs a `tsserver` executable. Install TypeScript with `bun add -g typescript` or `npm install -g typescript`, or use `:MasonInstall typescript-language-server`.
+
+Standalone `.ts`/`.tsx` files without a `tsconfig.json` get their types from Neovim's data directory:
+
+```sh
+npm install --prefix "${XDG_DATA_HOME:-$HOME/.local/share}/nvim/types" @types/node @types/react @types/react-dom
+```
+
+Or with Bun:
+
+```sh
+mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/nvim/types"
+cd "${XDG_DATA_HOME:-$HOME/.local/share}/nvim/types" && bun add @types/node @types/react @types/react-dom
+```
+
+If that directory is empty, the config looks for `@types` in the `node_modules` that provides `tsserver`, under `$MASON/packages/typescript-language-server/node_modules`, then in `~/.bun/install/global/node_modules`.
